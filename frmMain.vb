@@ -3,14 +3,16 @@ Option Infer On
 
 #Disable Warning IDE1006
 Public Class frmMain
-    Private WithEvents pnlGrid As New Panel, lblScore As New Label
+    Private WithEvents pnlGrid As New Panel
+    Private WithEvents lblScore As New Label
 
-    Private Const GRID_SIZE As Integer = 4, CELL_SIZE As Integer = 100
+    Private Const GRID_SIZE As Integer = 4
+    Private Const CELL_SIZE As Integer = 100
     Private Shadows Const PADDING As Integer = 10
 
-    Private ReadOnly Property MaxGridIndex As Integer = GRID_SIZE - 1
-
-    Private board(MaxGridIndex, MaxGridIndex) As Integer, score As New Integer
+    Private Const MAX_GRID_INDEX As Integer = GRID_SIZE - 1
+    Private board(MAX_GRID_INDEX, MAX_GRID_INDEX) As Integer
+    Private score As Integer = 0
 
     Private Sub frmMain_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Dim originalWidth As Integer = CELL_SIZE * GRID_SIZE + PADDING * (GRID_SIZE + 3)
@@ -30,8 +32,8 @@ Public Class frmMain
     Private Sub StartNewGame()
         score = 0
         DisplayScore()
-        For i As Integer = 0 To MaxGridIndex Step 1
-            For j As Integer = 0 To MaxGridIndex Step 1
+        For i As Integer = 0 To MAX_GRID_INDEX
+            For j As Integer = 0 To MAX_GRID_INDEX
                 board(i, j) = 0
             Next j
         Next i
@@ -42,8 +44,8 @@ Public Class frmMain
 
     Private Sub GenerateNewNumber()
         Dim emptyCells As New List(Of Point), rnd As New Random
-        For i As Integer = 0 To MaxGridIndex
-            For j As Integer = 0 To MaxGridIndex
+        For i As Integer = 0 To MAX_GRID_INDEX
+            For j As Integer = 0 To MAX_GRID_INDEX
                 If board(i, j) = 0 Then emptyCells.Add(New Point(i, j))
             Next j
         Next i
@@ -62,9 +64,10 @@ Public Class frmMain
 
     Private Function Compress(row As Integer()) As Integer()
         Dim newRow As New List(Of Integer)(From x In row Where x <> 0)
-        Dim result(MaxGridIndex) As Integer, idx As New Integer
+        Dim result(MAX_GRID_INDEX) As Integer
+        Dim idx As Integer = 0
 
-        For i As Integer = 0 To newRow.Count - 1 Step 1
+        For i As Integer = 0 To newRow.Count - 1
             If i < newRow.Count - 1 AndAlso newRow(i) = newRow(i + 1) Then
                 result(idx) = newRow(i) * 2
                 score += result(idx)
@@ -75,28 +78,31 @@ Public Class frmMain
             idx += 1
         Next i
 
-        While idx < GRID_SIZE : result(idx) = 0 : idx += 1 : End While
+        While idx < GRID_SIZE
+            result(idx) = 0
+            idx += 1
+        End While
         DisplayScore()
         Return result
     End Function
 
     Private Sub pnlGrid_Paint(sender As Object, e As PaintEventArgs) Handles pnlGrid.Paint
-        Dim g As Graphics = e.Graphics
-        For i As Integer = 0 To MaxGridIndex Step 1
-            For j As Integer = 0 To MaxGridIndex Step 1
+        Dim gfx As Graphics = e.Graphics
+        For i As Integer = 0 To MAX_GRID_INDEX
+            For j As Integer = 0 To MAX_GRID_INDEX
                 Dim rect As New Rectangle(j * (CELL_SIZE + PADDING) + PADDING,
                                           i * (CELL_SIZE + PADDING) + PADDING,
                                           CELL_SIZE, CELL_SIZE)
                 Dim bgColor As Brush = GridCellColor(board(i, j))
-                g.FillRectangle(bgColor, rect)
+                gfx.FillRectangle(bgColor, rect)
                 If board(i, j) <> 0 Then
                     Dim font As New Font("Arial", 24, FontStyle.Bold)
                     Dim fgColor As Brush = If(board(i, j) <= 8, Brushes.Black, Brushes.White)
                     Dim numText As String = board(i, j).ToString()
-                    Dim textSize As SizeF = g.MeasureString(numText, font)
+                    Dim textSize As SizeF = gfx.MeasureString(numText, font)
                     Dim textX As Integer = CInt(rect.X + (rect.Width - textSize.Width) / 2)
                     Dim textY As Integer = CInt(rect.Y + (rect.Height - textSize.Height) / 2)
-                    g.DrawString(numText, font, fgColor, textX, textY)
+                    gfx.DrawString(numText, font, fgColor, textX, textY)
                 End If
             Next j
         Next i
@@ -145,50 +151,50 @@ Public Class frmMain
         If Not (IsGameOver OrElse IsVictory) Then
             Select Case e.KeyCode
                 Case Keys.Up
-                    For j As Integer = 0 To MaxGridIndex Step 1
-                        Dim row(MaxGridIndex) As Integer
-                        For i As Integer = 0 To MaxGridIndex Step 1
+                    For j As Integer = 0 To MAX_GRID_INDEX
+                        Dim row(MAX_GRID_INDEX) As Integer
+                        For i As Integer = 0 To MAX_GRID_INDEX
                             row(i) = board(i, j)
                         Next i
-                        For i As Integer = 0 To MaxGridIndex Step 1
+                        For i As Integer = 0 To MAX_GRID_INDEX
                             board(i, j) = Compress(row)(i)
                         Next i
                     Next j
                 Case Keys.Down
-                    For j As Integer = 0 To MaxGridIndex Step 1
-                        Dim row(MaxGridIndex) As Integer
-                        For i As Integer = 0 To MaxGridIndex Step 1
-                            row(i) = board(MaxGridIndex - i, j)
+                    For j As Integer = 0 To MAX_GRID_INDEX
+                        Dim row(MAX_GRID_INDEX) As Integer
+                        For i As Integer = 0 To MAX_GRID_INDEX
+                            row(i) = board(MAX_GRID_INDEX - i, j)
                         Next i
-                        For i As Integer = 0 To MaxGridIndex Step 1
-                            board(MaxGridIndex - i, j) = Compress(row)(i)
+                        For i As Integer = 0 To MAX_GRID_INDEX
+                            board(MAX_GRID_INDEX - i, j) = Compress(row)(i)
                         Next i
                     Next j
                 Case Keys.Left
-                    For i As Integer = 0 To MaxGridIndex Step 1
-                        Dim row(MaxGridIndex) As Integer
-                        For j As Integer = 0 To MaxGridIndex Step 1
+                    For i As Integer = 0 To MAX_GRID_INDEX
+                        Dim row(MAX_GRID_INDEX) As Integer
+                        For j As Integer = 0 To MAX_GRID_INDEX
                             row(j) = board(i, j)
                         Next j
-                        For j As Integer = 0 To MaxGridIndex Step 1
+                        For j As Integer = 0 To MAX_GRID_INDEX
                             board(i, j) = Compress(row)(j)
                         Next j
                     Next i
                 Case Keys.Right
-                    For i As Integer = 0 To MaxGridIndex Step 1
-                        Dim row(MaxGridIndex) As Integer
-                        For j As Integer = 0 To MaxGridIndex Step 1
-                            row(j) = board(i, MaxGridIndex - j)
+                    For i As Integer = 0 To MAX_GRID_INDEX
+                        Dim row(MAX_GRID_INDEX) As Integer
+                        For j As Integer = 0 To MAX_GRID_INDEX
+                            row(j) = board(i, MAX_GRID_INDEX - j)
                         Next j
-                        For j As Integer = 0 To MaxGridIndex Step 1
-                            board(i, MaxGridIndex - j) = Compress(row)(j)
+                        For j As Integer = 0 To MAX_GRID_INDEX
+                            board(i, MAX_GRID_INDEX - j) = Compress(row)(j)
                         Next j
                     Next i
                 Case Else
                     Exit Sub
             End Select
-            For i As Integer = 0 To MaxGridIndex Step 1
-                For j As Integer = 0 To MaxGridIndex Step 1
+            For i As Integer = 0 To MAX_GRID_INDEX
+                For j As Integer = 0 To MAX_GRID_INDEX
                     If board(i, j) <> oldBoard(i, j) Then isBoardMoved = True
                 Next j
             Next i
@@ -208,10 +214,10 @@ Public Class frmMain
 
     Private ReadOnly Property IsGameOver As Boolean
         Get
-            For i As Integer = 0 To MaxGridIndex Step 1
-                For j As Integer = 0 To MaxGridIndex Step 1
-                    Dim isMovableX = i < MaxGridIndex AndAlso board(i, j) = board(i + 1, j)
-                    Dim isMovableY = j < MaxGridIndex AndAlso board(i, j) = board(i, j + 1)
+            For i As Integer = 0 To MAX_GRID_INDEX
+                For j As Integer = 0 To MAX_GRID_INDEX
+                    Dim isMovableX = i < MAX_GRID_INDEX AndAlso board(i, j) = board(i + 1, j)
+                    Dim isMovableY = j < MAX_GRID_INDEX AndAlso board(i, j) = board(i, j + 1)
 
                     If board(i, j) = 0 OrElse isMovableX OrElse isMovableY Then Return False
                 Next j
@@ -222,8 +228,8 @@ Public Class frmMain
 
     Private ReadOnly Property IsVictory As Boolean
         Get
-            For i As Integer = 0 To MaxGridIndex Step 1
-                For j As Integer = 0 To MaxGridIndex Step 1
+            For i As Integer = 0 To MAX_GRID_INDEX
+                For j As Integer = 0 To MAX_GRID_INDEX
                     If board(i, j) = 2048 Then Return True
                 Next j
             Next i
