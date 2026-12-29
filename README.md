@@ -1,15 +1,13 @@
 # Game of 2048: From HTML Page to VB.NET WinForms
 
-Welcome to the Game of 2048 project! This is a classic number puzzle game implemented in two different platforms: HTML5 (for web browsers) and VB.NET WinForms (for Windows desktop applications). 
-
-This project serves as a great practice in cross-platform development and demonstrates how to migrate a web-based game to a desktop application.
+Welcome to the _Game of 2048_ project! This is a classic number puzzle game implemented in two different platforms: HTML5 (for web browsers) and VB.NET WinForms (for Windows desktop applications, now upgraded to .NET 10 SDK).
 
 ## Project Introduction
 
-The Game of 2048 is a simple yet addictive puzzle game where the objective is to combine numbered tiles to create a tile with the number 2048. This project includes two versions of the game:
+_Game of 2048_ is a simple yet addictive puzzle game where the objective is to combine numbered tiles to create a tile with the number 2048. This project serves as a great practice in cross-platform development and demonstrates how to migrate a web-based game to a desktop application. It includes two versions of the game:
 
 - **HTML Version**: A web-based implementation that runs in any modern web browser, making it portable across desktop and mobile devices.
-- **VB.NET WinForms Version**: A Windows desktop application built using Visual Basic .NET and Windows Forms, requiring .NET SDK 8 and designed specifically for Windows users.
+- **VB.NET WinForms Version**: A Windows desktop application built using Visual Basic .NET and Windows Forms, requiring .NET SDK 10 and designed specifically for Windows users.
 
 In the Game of 2048, players are presented with a 4x4 grid. Tiles with numbers appear randomly on the grid, and the player can move these tiles in four directions (up, down, left, right) using arrow keys or touch gestures. 
 
@@ -40,7 +38,7 @@ The VB.NET WinForms version of the game is a Windows desktop application built u
 ### System Requirements
 
 - Windows 10 or later
-- [.NET SDK 8](https://dotnet.microsoft.com/download/dotnet/8.0) or later
+- [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0) or later
 - **IDE**: Visual Studio or any other .NET-compatible IDE
 
 ## How to Run the VB.NET WinForms Version
@@ -63,8 +61,8 @@ No installation required. Simply open the `index.html` file in your web browser 
 
 ### VB.NET WinForms Version
 
-1. Download and install [Visual Studio](https://visualstudio.microsoft.com/downloads/) from the official website.
-2. Ensure you have the .NET SDK 8 (or later) installed.
+1. Download and install [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) from the official website.
+2. Ensure you have the **[.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0)** or later installed.
 3. Open the project solution file in Visual Studio, then build and run the project:
 ```bash
 dotnet build
@@ -89,4 +87,4 @@ Contributions to this project are welcome! Feel free to fork the repository and 
 
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

@@ -1,7 +1,4 @@
-﻿Option Strict On
-Option Infer On
-
-#Disable Warning IDE1006
+﻿#Disable Warning IDE1006
 Public Class frmMain
     Private WithEvents pnlGrid As New Panel
     Private WithEvents lblScore As New Label
@@ -238,7 +235,8 @@ Public Class frmMain
     End Property
 #Enable Warning IDE1006
 
-    <STAThread()> Friend Shared Sub Main()
+    <STAThread> 
+    Friend Shared Sub Main()
         Application.SetHighDpiMode(HighDpiMode.SystemAware)
         Application.EnableVisualStyles()
         Application.SetCompatibleTextRenderingDefault(False)
